@@ -37,3 +37,5 @@
   // стената с благодарности: само на домейна, на който работи сървърът ѝ
   const wall = $('#wall'); if (location.hostname && new URL(wall.dataset.u).hostname === location.hostname) fetch(wall.dataset.u).then(r => r.ok ? r.json() : Promise.reject()).then(l => { if (!Array.isArray(l) || !l.length) return; l.slice(0, 80).forEach(e => { const s = document.createElement('span'); s.textContent = ['', '☕️ ', '🫐 ', '💚 '][clamp(e.tier | 0, 0, 3)] + e.name; wall.querySelector('.wl').append(s) }); wall.hidden = false }).catch(() => {});
 })();
+// филмът „как се ползва“: копчето върху снимката го пуска със звук
+document.querySelectorAll('.how').forEach(h => { const b = h.querySelector('.playb'), v = h.querySelector('video'); b.onclick = () => { h.classList.add('on'); v.hidden = false; v.play().catch(() => {}); v.focus() } });

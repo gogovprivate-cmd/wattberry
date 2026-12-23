@@ -1,6 +1,6 @@
 /* Wattberry · сайтът. Влизаш в плода: нощ → кожица → вътрешност → хартия → зелено. Кирилица, латиница и RTL (само логически страни). */
 @font-face{font-family:MA;src:url(fonts/ma-bold.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+20-17F,U+1A0-1B0,U+218-21B,U+300-323,U+400-491,U+1E9E-1EF9,U+2010-2026,U+202F,U+20AC,U+2212}
-:root{--night:#0B0C22;--flesh:#23236E;--skin:#5E5CE6;--mist:#DFE5FF;--cream:#F4F6EC;--green:#30D158;--leaf:#04230F;--bg:var(--night);--ink:#F4F6EC;--ink2:#A9AECF;--line:rgba(223,229,255,.16);--panel:#15173A;--acc:#4ADE73;
+:root{--btn:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 55%),linear-gradient(95deg,#14794a,#1f6b78 50%,#3d49ae);--night:#0B0C22;--flesh:#23236E;--skin:#5E5CE6;--mist:#DFE5FF;--cream:#F4F6EC;--green:#30D158;--leaf:#04230F;--bg:var(--night);--ink:#F4F6EC;--ink2:#A9AECF;--line:rgba(223,229,255,.16);--panel:#15173A;--acc:#4ADE73;
 --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;--big:MA,var(--ui);--gut:clamp(20px,4.6vw,72px);color-scheme:dark}
 :root[data-theme=light]{--bg:var(--cream);--ink:#14153C;--ink2:#55587E;--line:rgba(20,21,60,.16);--panel:#fff;--acc:#14713A;color-scheme:light}
 *{box-sizing:border-box;margin:0}
@@ -18,7 +18,7 @@ h3{font-size:clamp(21px,1.8vw,28px);line-height:1.12;letter-spacing:-.02em}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:99px;font:600 17px/1.2 var(--ui);text-decoration:none;text-align:center;transition:transform .25s cubic-bezier(.2,1.6,.4,1),background .2s}
 .btn:hover{transform:translateY(-2px) scale(1.02)}.btn:active{transform:scale(.97)}
-.btn.p{background:var(--green);color:var(--leaf)}.btn.p:hover{background:#4fe075}
+.btn.p{background:var(--btn);color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.14)}.btn.p:hover{filter:brightness(1.14)}
 .btn.o{color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
 .btn.s{min-height:38px;padding:8px 18px;font-size:14px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -41,11 +41,10 @@ h3{font-size:clamp(21px,1.8vw,28px);line-height:1.12;letter-spacing:-.02em}
 /* плодът */
 .berry{--p:76;position:relative;aspect-ratio:1;width:100%}
 .berry .ring{position:absolute;inset:0;width:100%;overflow:visible}.ring circle{fill:none;stroke-width:9;stroke-linecap:round}.trk{stroke:var(--line)}.val{stroke:var(--green);stroke-dasharray:var(--p) 200}
-.skin{position:absolute;inset:13%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#A9BBFF 0,#7B7BF3 30%,#5250D8 55%,#2B2A8F 82%,#1B1B66 100%);scale:var(--sx,1) var(--sy,1);overflow:hidden}
-.shine{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 34% 22% at 32% 22%,rgba(255,255,255,.6),transparent 70%),radial-gradient(circle at 74% 84%,rgba(160,176,255,.42),transparent 34%)}
-.dull{position:absolute;inset:0;border-radius:50%;opacity:var(--dull,0);background:repeating-radial-gradient(ellipse at 120% 40%,rgba(20,16,40,.0) 0 5%,rgba(20,16,40,.42) 7%,rgba(20,16,40,0) 10%),#4A4462}
-.crown{position:absolute;width:23%;inset-inline-start:auto;left:20%;top:11%;rotate:-14deg;transform:scaleY(.62);fill:#15175A}.crown g{fill:#6F75F0}
-.berry.half .crown{left:38.5%;top:7%;rotate:0deg}
+.skin{position:absolute;inset:13%;border-radius:50%;background:url(img/berry.webp) center/100.6% no-repeat;scale:var(--sx,1) var(--sy,1);overflow:hidden}
+.shine,.crown{display:none}
+.dull{position:absolute;inset:0;border-radius:50%;opacity:var(--dull,0);background:radial-gradient(circle at 30% 24%,rgba(120,108,150,.9),rgba(58,50,82,.86) 46%,rgba(22,18,38,.9))}
+.berry::after{content:"";position:absolute;z-index:-1;inset:2%;border-radius:50%;background:radial-gradient(circle at 70% 78%,rgba(124,122,255,.5),transparent 62%),radial-gradient(circle at 26% 24%,rgba(48,209,88,.2),transparent 58%);filter:blur(38px)}.berry{isolation:isolate}
 
 /* начало */
 .hero{height:210svh}
@@ -97,6 +96,8 @@ h1{font-size:clamp(46px,7.1vw,128px);line-height:.96}
 /* истинският екран стъпва върху ръба */
 .screen{position:relative;padding:0 var(--gut);background:linear-gradient(var(--flesh) 50%,var(--bg) 50%)}
 .screen img{width:min(1320px,100%);margin:-60px auto 0;border-radius:clamp(12px,1.6vw,26px);box-shadow:0 50px 110px rgba(5,6,22,.55),0 0 0 1px rgba(223,229,255,.16);rotate:-1.6deg}
+.how{position:relative;width:min(1320px,100%);margin:-60px auto 0;rotate:-1.6deg;transition:rotate .5s}.how img{width:100%;margin:0;rotate:none;display:block}.how.on{rotate:0deg}.how.on img,.how.on .playb{display:none}.how video{width:100%;height:auto;display:block;border-radius:clamp(12px,1.6vw,26px);background:#0B0C22;box-shadow:0 50px 110px rgba(5,6,22,.55),0 0 0 1px rgba(223,229,255,.16)}.how video[hidden]{display:none}
+.playb{position:absolute;inset:0;margin:auto;width:clamp(76px,9vw,128px);aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(120deg,#0E7C4A,#3F3AC0);box-shadow:0 18px 50px rgba(5,6,22,.6),0 0 0 6px rgba(255,255,255,.14);transition:scale .25s}.playb:hover{scale:1.07}.playb svg{width:46%;fill:currentColor}
 
 /* години */
 .years{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(36px,5vw,72px) 24px;padding:clamp(110px,14vw,210px) var(--gut) 60px}
@@ -124,7 +125,7 @@ input[type=range]::-moz-range-track{height:14px;border-radius:99px;background:li
 .rt{padding:26px 30px;border-radius:34px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 
 /* iPhone */
-.phone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6vw;padding:0 var(--gut);background:var(--skin);color:#fff;--ink2:#EEF0FF;min-height:760px;overflow:clip}
+.phone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6vw;padding:0 var(--gut);background:var(--skin);color:#fff;--ink2:#fff;min-height:760px;overflow:clip}
 .ph{position:relative;height:760px}.ph img{position:absolute;width:min(330px,56%);border-radius:44px;border:9px solid #0B0C22;box-shadow:0 40px 80px rgba(11,12,34,.4)}.ph img:first-child{inset-inline-start:4%;top:90px;rotate:-7deg}.ph img:last-child{inset-inline-start:46%;top:210px;rotate:6deg}
 .phone .cta{margin-top:32px}
 
@@ -138,7 +139,7 @@ input[type=range]::-moz-range-track{height:14px;border-radius:99px;background:li
 .price{padding:clamp(100px,13vw,200px) var(--gut)}
 .tickets{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);align-items:start;gap:20px;margin-top:clamp(40px,5vw,80px)}
 .tk{--n:22px;padding:clamp(28px,3.4vw,54px);border-radius:40px;-webkit-mask:radial-gradient(circle var(--n) at 0 210px,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 210px,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle var(--n) at 0 210px,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 210px,#0000 98%,#000) 100% 0/51% 100% no-repeat}
-.tk.mac{background:var(--skin);color:#fff;--ink2:#EEF0FF;--ink:#fff}.tk.store{background:var(--panel);margin-top:90px}
+.tk.mac{background:var(--skin);color:#fff;--ink2:#fff;--ink:#fff}.tk.store{background:var(--panel);margin-top:90px}
 .tag{font-weight:600}.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;height:clamp(110px,11vw,150px);font:700 clamp(70px,9vw,150px)/1 var(--big);letter-spacing:-.07em;padding-top:12px;direction:ltr;justify-content:start}[dir=rtl] .big{justify-content:end}.big small{font:600 18px/1.2 var(--ui);letter-spacing:0}
 .tk h3{font-size:clamp(24px,2.3vw,36px);margin:26px 0 14px}.tk p:not(.big,.fine,.tag){color:var(--ink2)}.tk ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin:26px 0 30px;padding:0;list-style:none;font-weight:600}.tk li{padding-inline-start:26px;position:relative}.tk li::before{content:"";position:absolute;inset-inline-start:0;top:.32em;width:14px;height:14px;border-radius:50%;background:var(--green)}
 .tk .fine{margin-top:20px}.tk table{width:100%;margin:26px 0 28px;border-collapse:collapse;font-size:16px}.tk th,.tk td{padding:13px 6px;border-top:1px solid var(--line);text-align:center;font-weight:500}.tk tbody th{text-align:start}.tk thead :is(th,td){border:0;font-weight:700}.tk tfoot small{display:block;font-size:13px;color:var(--ink2)}.tk .pc{color:var(--acc);font-weight:700}.no{opacity:.55}
@@ -151,7 +152,7 @@ input[type=range]::-moz-range-track{height:14px;border-radius:99px;background:li
 .faq p{padding:0 0 28px;max-width:62ch;color:var(--ink2)}
 
 /* край: плодът изгрява */
-.final{position:relative;text-align:center;overflow:clip}.final .cta{justify-content:center}.final .fine{margin:22px auto 0;max-width:60ch;padding:0 var(--gut)}
+.final{position:relative;text-align:center;overflow:clip}.final .cta{justify-content:center;padding:0 var(--gut)}.final .fine{margin:22px auto 0;max-width:60ch;padding:0 var(--gut)}
 .rise{position:relative;height:clamp(300px,44vw,760px);margin-top:50px}.rise .berry{position:absolute;left:50%;top:0;width:min(1500px,108vw);translate:-50%}.rise .skin{inset:0}
 .giant{position:absolute;inset:auto 0 9%;font:700 clamp(58px,17.2vw,330px)/.9 var(--big);letter-spacing:-.075em;color:#fff;direction:ltr}
 
@@ -178,3 +179,17 @@ main{overflow-x:clip}
 /* дългите думи: заглавието да се побира в картата си и на тесен телефон */
 :is([lang=bg],[lang=de],[lang=ru],[lang^=pt],[lang=es],[lang=fr],[lang=id],[lang=vi],[lang=tr]) :is(.rt,.pt) h2{font-size:clamp(28px,6vw,92px)}
 @media(max-width:400px){:is([lang=bg],[lang=de],[lang=ru],[lang^=pt],[lang=es],[lang=fr],[lang=id],[lang=tr]) h2{font-size:34px}:is([lang=bg],[lang=de],[lang=ru]) .rt h2{font-size:26px}}
+
+/* дълбочина: светлина отгоре, тънък ръб и сянка вместо плоски полета */
+.pin{background:radial-gradient(60% 70% at 78% 46%,rgba(70,66,200,.34),transparent 70%),radial-gradient(46% 50% at 8% 100%,rgba(13,127,69,.22),transparent 72%)}
+[data-theme=light] .pin{background:radial-gradient(60% 70% at 78% 46%,rgba(110,106,240,.2),transparent 70%),radial-gradient(46% 50% at 8% 100%,rgba(48,209,88,.13),transparent 72%)}
+.inside{background:radial-gradient(80% 900px at 82% 0,#3A38A4,transparent 72%),radial-gradient(60% 900px at 0 62%,rgba(13,127,69,.28),transparent 74%),var(--flesh)}
+.tile{box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(255,255,255,.07),0 26px 54px -18px rgba(5,6,22,.6)}
+.tile::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(158deg,rgba(255,255,255,.13),transparent 44%,rgba(5,6,22,.16));pointer-events:none}
+.tile>*{position:relative}
+.t-bolt,.t-test{background:linear-gradient(160deg,#1B1D58,#0B0C2A 72%)}.t-film,.t-list{background:linear-gradient(160deg,#2A2A86,#14144A 78%)}
+.t-leaf{background:linear-gradient(160deg,#4BE276,#25B94C)}.t-snow{background:linear-gradient(160deg,#E2F2FF,#A9D3FA)}.t-ghost{background:linear-gradient(160deg,#EDF0FF,#C6CFFA)}.t-heart{background:linear-gradient(160deg,#5C59E2,#3C39B4)}.t-shield{background:linear-gradient(160deg,#FFFFFF,#E3E8D4)}
+.priv{background-image:radial-gradient(70% 90% at 88% 0,rgba(255,255,255,.3),transparent 66%),radial-gradient(70% 90% at 0 100%,rgba(4,35,15,.2),transparent 70%)}
+.phone{background-image:radial-gradient(70% 90% at 16% 20%,rgba(255,255,255,.2),transparent 62%),radial-gradient(80% 100% at 100% 100%,rgba(11,12,34,.5),transparent 70%)}
+.yb .skin{box-shadow:0 44px 90px -20px rgba(5,6,22,.6)}
+.berry.half .skin::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,12,34,0) 10%,rgba(11,12,34,.5) 26%,rgba(11,12,34,.62) 50%)}
