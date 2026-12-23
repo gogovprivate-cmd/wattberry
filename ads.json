@@ -1,1 +1,3 @@
-{"ads": []}
+{"ads": [], "offers": [
+  {"id": "xmas26", "kind": "christmas", "pct": 50, "from": "2026-12-23", "to": "2027-01-06", "polar": "XMAS50", "apple": "https://apps.apple.com/redeem?ctx=offercodes&id=6850647838&code=XMAS50"}
+]}
