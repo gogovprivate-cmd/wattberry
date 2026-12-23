@@ -71,7 +71,7 @@ main>section{padding:0 22px}
 .feats{background:var(--alt);padding:120px 22px!important;border-radius:48px 48px 0 0}
 .feats h2{font-size:clamp(36px,5.4vw,72px);letter-spacing:-.04em;max-width:1140px;margin-bottom:60px;text-wrap:balance}.feats h2,.price h2,.faq h2,.story h2,.words{text-wrap:balance}
 .feats>*{max-width:1140px;margin-left:auto;margin-right:auto}
-.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(210px,auto);gap:18px}
+.bento{grid-auto-flow:dense;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(210px,auto);gap:18px}
 .f{position:relative;overflow:hidden;background:var(--card);border-radius:28px;padding:30px;display:flex;flex-direction:column}
 .f h3{font-size:24px;letter-spacing:-.02em}.f p{color:var(--ink2);margin-top:10px}
 .f.xl{grid-column:span 2;grid-row:span 2;justify-content:flex-end}.f.xl h3{font-size:clamp(30px,3vw,44px);letter-spacing:-.035em}.f.xl p{font-size:19px;max-width:28ch}
@@ -157,7 +157,7 @@ footer{background:var(--alt);border-top:.5px solid var(--line)}
 .marq div{animation:none;width:auto;flex-wrap:wrap;justify-content:center;gap:8px 16px;font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui;letter-spacing:-.01em;white-space:normal}
 .marq i{color:var(--acc2);font-size:1em}
 /* основният бутон: зелен градиент като плочката Low Power */
-.btn.p{background:#147a3a;border-color:transparent;color:#fff!important}
+.btn.p{background:#30d158;border-color:transparent;color:#04230f!important;font-weight:600}
 /* тема и език горе: без фон, еднаква височина, центрирани спрямо менюто */
 .top nav .langs summary,.thm summary{background:none!important;height:28px;padding:0 2px!important;width:auto!important;display:flex;align-items:center;box-shadow:none}
 .top nav .langs summary:hover{background:none!important;opacity:.7}
@@ -191,3 +191,5 @@ html,body{overflow-x:clip}
 .later ul{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .later li{padding:8px 16px;border-radius:99px;background:rgba(94,92,230,.16);font-size:15px}
 .price .later .small{margin-top:24px}.final .small{margin-top:28px}
+
+.mk{display:flex;align-items:center;gap:10px}.mk .bk{flex:none}
