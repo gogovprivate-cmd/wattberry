@@ -39,3 +39,15 @@
 })();
 // филмът „как се ползва“: копчето върху снимката го пуска със звук
 document.querySelectorAll('.how').forEach(h => { const b = h.querySelector('.playb'), v = h.querySelector('video'); b.onclick = () => { h.classList.add('on'); v.hidden = false; v.play().catch(() => {}); v.focus() } });
+// новото: примерният разговор и забравените програми; числата, часовете и месеците се изписват на езика на страницата
+(() => { const f = document.querySelector('.fresh'); if (!f) return;
+  const L = document.documentElement.lang, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, num = (v, o) => { try { return new Intl.NumberFormat(L, { maximumFractionDigits: 1, ...o }).format(v) } catch { return String(v) } }, ltr = v => '\u2066' + v + '\u2069', W = v => ltr(num(v) + '\u00a0W'), GB = v => ltr(num(v) + '\u00a0GB');
+  const log = f.querySelector('.log'), vb = f.querySelector('.vb'); let tm = 0;
+  const A = { left: a => a.replace('{0}', num(8.6, { style: 'unit', unit: 'hour', unitDisplay: 'long' })), top: a => a.replace('{0}', `${ltr('App\u00a0A')} (${W(3.4)}), ${ltr('App\u00a0B')} (${W(1.9)})`), rep: a => a.replace('{0}', num(92)).replace('{1}', num(412)).replace('{0}', num(31)).split('|').join(' ') };
+  const say = (c, s) => { const p = document.createElement('p'); p.className = c; p.textContent = s; log.append(p); while (log.children.length > 4) log.firstChild.remove() };
+  const ask = b => { clearTimeout(tm); const r = () => { vb.classList.remove('on'); say('wb', A[b.dataset.k](b.dataset.a)) }; say('me', b.textContent); vb.classList.add('on'); tm = setTimeout(r, calm ? 0 : 900) };
+  f.querySelectorAll('.qs button').forEach(b => b.onclick = () => { if (!vb.classList.contains('on')) ask(b) });
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); const q = f.querySelectorAll('.qs button'); ask(q[0]); setTimeout(() => { if (log.children.length == 2) ask(q[1]) }, 2400) } }, { threshold: .5 }).observe(log);
+  f.querySelectorAll('[data-m]').forEach(e => { try { e.textContent = new Intl.RelativeTimeFormat(L, { numeric: 'always' }).format(-e.dataset.m, 'month') } catch {} }); f.querySelectorAll('[data-gb]').forEach(e => e.textContent = GB(+e.dataset.gb));
+  const sum = f.querySelector('.sum'), I = [...f.querySelectorAll('.unu input')], upd = () => sum.textContent = sum.dataset.s.replace('{0}', GB(I.reduce((a, i) => a + (i.checked ? +i.value : 0), 0))); I.forEach(i => i.onchange = upd); upd();
+})();
