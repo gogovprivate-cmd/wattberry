@@ -41,7 +41,8 @@
     for (let i = 1; i < p.length; i++) {
       const a = p[i - 1], b = p[i], dt = Math.min(b[0] - a[0], GAP); days.add(Math.floor(a[0] / D));
       if (!a[2] && !b[2] && b[1] <= a[1] && b[0] - a[0] <= GAP) { T += dt; P += a[1] - b[1]; }
-      if (a[2] && a[1] >= 90) high += dt; if (a[3]) hot += dt;
+      // Едно мерене не важи за целия отрязък: пълна, докато и следващото е такова; гореща най-много час.
+      if (a[2] && a[1] >= 90) high += b[2] && b[1] >= 90 ? dt : Math.min(dt, H / 2); if (a[3]) hot += Math.min(dt, b[3] ? H : H / 2);
       if (b[2] && !a[2]) charges++; if (b[1] < 10 && a[1] >= 10) lows++;
     }
     return { drain: T >= H ? P / (T / H) : null, bat: T / H, high: high / H, hot: hot / H, lows, charges, days: days.size };
