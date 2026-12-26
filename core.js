@@ -56,6 +56,19 @@
     return { ready, now: a, before: b, change, tip };
   }
 
+  /** Оценка за грижата: 100 минус точки за часовете пълна на зарядно (до 40), горещината (до 40) и паданията под 10% (до 20), все на ден. */
+  function care(x) {
+    const d = Math.max(1, x.days), cuts = { high: Math.min(40, Math.round(x.high / d * 5)), hot: Math.min(40, Math.round(x.hot / d * 20)), low: Math.min(20, Math.round(x.lows / d * 35)) };
+    return { score: 100 - cuts.high - cuts.hot - cuts.low, cuts };
+  }
+  /** Твоят месец: оценката за 30 дни, кое я сваля най-много, накъде отива (последните 14 дни срещу предишните 14) и часът, в който пада най-бързо. */
+  function month(pts, now, tz) {
+    const a = stats(pts, now - 30 * D, now), ready = a.days >= 7, c = care(a), k = c.cuts, top = Math.max(k.high, k.hot, k.low);
+    const x = stats(pts, now - 14 * D, now), y = stats(pts, now - 28 * D, now - 14 * D), r = rates(pts, now, tz), v = care(x).score - care(y).score;
+    return { ready, score: c.score, cuts: k, level: c.score >= 85 ? 'good' : c.score >= 65 ? 'ok' : 'bad', worst: top < 3 ? 'none' : k.high === top ? 'high' : k.hot === top ? 'hot' : 'low',
+      change: ready && x.days >= 5 && y.days >= 5 ? (Math.abs(v) < 2 ? 0 : v) : null, peak: r.ready ? r.hour.indexOf(Math.max(...r.hour)) : null, now: a };
+  }
+
   /** Преди и след промяна: 7 дни преди нея срещу дните след нея, най-много 14. Под 7% разлика е обичайното люлеене. */
   function compare(pts, start, now) {
     const a = stats(pts, start - 7 * D, start), b = stats(pts, start, Math.min(now, start + 14 * D)), ok = x => x.days >= 3 && x.bat >= 5 && x.drain;
@@ -74,14 +87,23 @@
   }
 
   /** Тест на зарядно: ватове, мерени всяка секунда или две, от включването. Над 80% всяка батерия намалява сама. */
-  function charger(watts, pct, hot) {
-    const w = watts.filter(x => x > .3), v = w.slice(Math.floor(w.length / 4)); if (v.length < 8) return { ok: false, why: 'short' };
+  function charger(watts, pct, hot, few) {      // few: малко, но наистина нови стойности (macOS ги сменя веднъж на минута)
+    const w = watts.filter(x => x > .3), v = few ? w : w.slice(Math.floor(w.length / 4)); if (v.length < (few ? 2 : 8)) return { ok: false, why: 'short' };
     const m = med(v), swing = med(v.map(x => Math.abs(x - m))) / m;
     return { ok: true, w: Math.round(m * 10) / 10, sure: !(pct >= 80 || hot || swing > .25), why: pct >= 80 ? 'full' : hot ? 'hot' : swing > .25 ? 'swing' : '' };
   }
 
   /** Рязък скок: обичайният разход на програмата по дни срещу сегашния. Искат се поне 4 дни и поне 1,5 W. */
   function spike(usual, nowW) { const u = usual.filter(x => x > 0); if (u.length < 4 || nowW < 1.5) return null; const m = med(u), k = nowW / Math.max(.3, m); return k >= 2 ? Math.round(k * 10) / 10 : null; }
+
+  /** Колко бързо пада: сегашният разход срещу обичайния, в проценти на час. 0 много бавно, 1 бавно, 2 нормално, 3 бързо, 4 много бързо. */
+  function pace(rate, usual) { if (!(rate >= 0) || !(usual > 0)) return null; const k = rate / usual; return k < .5 ? 0 : k < .8 ? 1 : k <= 1.3 ? 2 : k <= 2 ? 3 : 4; }
+  /** Проценти на час от последното ползване без зарядно, най-много 3 часа назад. null, докато времето и падането са малко за честен отговор. */
+  function recent(pts, now) {
+    let i = pts.length - 1; if (i < 1 || pts[i][2] || now - pts[i][0] > H / 2) return null; const z = pts[i];
+    while (i > 0) { const a = pts[i - 1], b = pts[i]; if (a[2] || a[1] < b[1] || z[0] - a[0] > 3 * H) break; i--; }
+    const t = (z[0] - pts[i][0]) / H, p = pts[i][1] - z[1]; return t >= 1.5 || t >= .5 && p >= 5 ? Math.round(p / t * 10) / 10 : null;
+  }
 
   // Паспорт в линк. Всичко е след знака #, а браузърът не праща тази част на сървъра.
   const enc = new TextEncoder(), dec = new TextDecoder('utf-8', { fatal: true });
@@ -136,6 +158,6 @@
     return M;
   }
 
-  const api = { rates, lasts, stats, week, compare, replace, charger, spike, pack, unpack, qr, med };
+  const api = { rates, lasts, stats, week, care, month, compare, replace, charger, spike, pace, recent, pack, unpack, qr, med };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.WBNext = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
